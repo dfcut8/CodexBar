@@ -8,5 +8,5 @@ public interface IUsageProvider
 
     IReadOnlyList<string> CandidatePaths { get; }
 
-    Task<UsageSnapshot> RefreshAsync(CancellationToken cancellationToken = default);
+    Task<UsageSnapshot> RefreshAsync(AppSettings settings, CancellationToken cancellationToken = default);
 }

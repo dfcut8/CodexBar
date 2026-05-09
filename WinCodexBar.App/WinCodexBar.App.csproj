@@ -5,7 +5,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Resource Include="..\Assets\Fonts\Kenney Pixel.ttf" Link="Assets\Fonts\Kenney Pixel.ttf" />
+    <Resource Include="..\Assets\Fonts\Kenney Future Narrow.ttf" Link="Assets\Fonts\Kenney Future Narrow.ttf" />
   </ItemGroup>
 
   <PropertyGroup>

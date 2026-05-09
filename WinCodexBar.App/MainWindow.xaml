@@ -5,11 +5,11 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
         Title="WinCodexBar"
-        Height="330"
-        Width="380"
-        MinHeight="300"
-        MinWidth="340"
-        FontFamily="./Assets/Fonts/#Kenney Pixel"
+        Height="340"
+        Width="440"
+        MinHeight="320"
+        MinWidth="400"
+        FontFamily="./Assets/Fonts/#Kenney Future Narrow"
         Background="Transparent"
         AllowsTransparency="True"
         ResizeMode="NoResize"
@@ -68,7 +68,7 @@
         <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
-                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
 
             <Grid>
@@ -81,12 +81,13 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <StackPanel MouseLeftButtonDown="DragHandle_MouseLeftButtonDown">
-                    <TextBlock Text="Codex" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
-                    <TextBlock x:Name="LastRefreshText" FontSize="12" Foreground="{DynamicResource TextSecondary}" Margin="0,2,0,0"/>
+                    <TextBlock Text="CODEX" FontSize="36" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+                    <TextBlock x:Name="LastRefreshText" FontSize="19" Foreground="{DynamicResource TextSecondary}" Margin="0,4,0,0"/>
                 </StackPanel>
                 <CheckBox x:Name="StayOnTopCheckBox"
                           Grid.Column="1"
-                          Content="Top"
+                          Content="TOP"
+                          FontSize="18"
                           Foreground="{DynamicResource TextPrimary}"
                           VerticalAlignment="Center"
                           Margin="0,0,8,0"
@@ -96,25 +97,25 @@
                         Grid.Column="2"
                         Content="↻"
                         Style="{StaticResource IconButton}"
-                        ToolTip="Refresh now"
+                        ToolTip="REFRESH NOW"
                         Margin="0,0,6,0"
                         Click="RefreshButton_Click"/>
                 <Button Grid.Column="3"
                         Content="⋯"
                         Style="{StaticResource IconButton}"
-                        ToolTip="Settings"
+                        ToolTip="SETTINGS"
                         Margin="0,0,6,0"
                         Click="SettingsButton_Click"/>
                 <Button Grid.Column="4"
                         Content="—"
                         Style="{StaticResource IconButton}"
-                        ToolTip="Hide to tray"
+                        ToolTip="HIDE TO TRAY"
                         Margin="0,0,6,0"
                         Click="HideButton_Click"/>
                 <Button Grid.Column="5"
                         Content="×"
                         Style="{StaticResource IconButton}"
-                        ToolTip="Close"
+                        ToolTip="CLOSE"
                         Click="CloseButton_Click"/>
             </Grid>
 
@@ -128,15 +129,15 @@
                                         <ColumnDefinition Width="Auto"/>
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
-                                    <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+                                    <TextBlock Text="{Binding Name}" FontSize="24" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
                                     <TextBlock Grid.Column="1"
                                                Text="{Binding LeftSummary}"
-                                               FontSize="13"
+                                               FontSize="22"
                                                HorizontalAlignment="Right"
                                                Foreground="{DynamicResource TextSecondary}"/>
                                 </Grid>
                                 <ProgressBar Style="{StaticResource QuotaProgressBar}" Value="{Binding UsedPercent}" Foreground="{Binding BarBrush}"/>
-                                <TextBlock Text="{Binding ResetSummary}" FontSize="12" Foreground="{DynamicResource TextSecondary}" Margin="0,6,0,0"/>
+                                <TextBlock Text="{Binding ResetSummary}" FontSize="19" Foreground="{DynamicResource TextSecondary}" Margin="0,8,0,0"/>
                             </StackPanel>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>

@@ -17,7 +17,7 @@ public abstract class LocalJsonlUsageProvider : IUsageProvider
 
     public IReadOnlyList<string> CandidatePaths { get; }
 
-    public async Task<UsageSnapshot> RefreshAsync(CancellationToken cancellationToken = default)
+    public async Task<UsageSnapshot> RefreshAsync(AppSettings settings, CancellationToken cancellationToken = default)
     {
         try
         {

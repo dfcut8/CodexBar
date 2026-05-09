@@ -26,7 +26,8 @@ public sealed class SettingsServiceTests
         {
             RefreshFrequency = RefreshFrequency.OneMinute,
             StayOnTop = true,
-            Theme = AppTheme.Dark
+            Theme = AppTheme.Dark,
+            CodexUsageSource = CodexUsageSource.OAuthApi
         };
 
         await service.SaveAsync(settings);
@@ -35,5 +36,6 @@ public sealed class SettingsServiceTests
         Assert.Equal(RefreshFrequency.OneMinute, loaded.RefreshFrequency);
         Assert.True(loaded.StayOnTop);
         Assert.Equal(AppTheme.Dark, loaded.Theme);
+        Assert.Equal(CodexUsageSource.OAuthApi, loaded.CodexUsageSource);
     }
 }

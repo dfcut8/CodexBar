@@ -27,16 +27,16 @@ public sealed class UsageSnapshotViewModel
 
         if (snapshot.FilesScanned == 0)
         {
-            return "No local CLI usage logs found";
+            return "NO LOCAL CLI USAGE LOGS FOUND";
         }
 
         var tokenText = snapshot.UsageLimits.Count > 0
-            ? "Quota from local Codex CLI logs"
+            ? "QUOTA FROM LOCAL CODEX CLI LOGS"
             : snapshot.TotalTokens > 0
-                ? $"{snapshot.TotalTokens:N0} local tokens"
-                : "Local usage log found";
+                ? $"{snapshot.TotalTokens:N0} LOCAL TOKENS"
+                : "LOCAL USAGE LOG FOUND";
         var costText = snapshot.EstimatedCostUsd is null ? string.Empty : $" • ${snapshot.EstimatedCostUsd.Value:0.0000}";
-        var skipText = snapshot.FilesSkipped > 0 ? $" • skipped {snapshot.FilesSkipped} active file" : string.Empty;
+        var skipText = snapshot.FilesSkipped > 0 ? $" • SKIPPED {snapshot.FilesSkipped} ACTIVE FILE" : string.Empty;
         return $"{tokenText}{costText}{skipText}";
     }
 }
@@ -58,10 +58,10 @@ public sealed class UsageLimitViewModel
         var leftPercent = Math.Max(0, 100 - snapshot.UsedPercent);
         return new UsageLimitViewModel
         {
-            Name = snapshot.Name,
+            Name = snapshot.Name.ToUpperInvariant(),
             UsedPercent = snapshot.UsedPercent,
-            LeftSummary = $"{leftPercent:0.#}% left",
-            ResetSummary = $"Resets {snapshot.ResetText}",
+            LeftSummary = $"{leftPercent:0.#}% LEFT",
+            ResetSummary = $"RESETS {snapshot.ResetText.ToUpperInvariant()}",
             BarBrush = CreateBarBrush(leftPercent)
         };
     }

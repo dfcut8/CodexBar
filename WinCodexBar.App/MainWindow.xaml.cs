@@ -19,6 +19,7 @@ public partial class MainWindow : Window, IDisposable
     private AppSettings settings;
     private bool exitRequested;
     private IReadOnlyList<UsageSnapshot> snapshots = [];
+    private string lastRenderedLimitsKey = string.Empty;
 
     public MainWindow(SettingsService settingsService, AppSettings settings, UsageRefreshService refreshService)
     {
@@ -66,7 +67,7 @@ public partial class MainWindow : Window, IDisposable
         var icon = new NotifyIcon
         {
             Icon = System.Drawing.SystemIcons.Application,
-            Text = "WinCodexBar",
+            Text = "WINCODEXBAR",
             ContextMenuStrip = menu,
             Visible = true
         };
@@ -83,22 +84,31 @@ public partial class MainWindow : Window, IDisposable
 
         try
         {
-            RefreshButton.IsEnabled = false;
-            LastRefreshText.Text = "Refreshing...";
             snapshots = await refreshService.RefreshAsync(settings);
             var snapshot = snapshots.FirstOrDefault();
             var viewModel = snapshot is null ? null : UsageSnapshotViewModel.FromSnapshot(snapshot);
-            LimitItems.ItemsSource = viewModel?.Limits ?? [];
-            LastRefreshText.Text = $"Updated {DateTimeOffset.Now:t}";
+            var limits = viewModel?.Limits ?? [];
+            var limitsKey = string.Join("|", limits.Select(limit => $"{limit.Name}:{limit.UsedPercent:0.###}:{limit.LeftSummary}:{limit.ResetSummary}"));
+            var changed = !string.Equals(limitsKey, lastRenderedLimitsKey, StringComparison.Ordinal);
+            if (changed)
+            {
+                LimitItems.ItemsSource = limits;
+                lastRenderedLimitsKey = limitsKey;
+            }
+
+            if (changed || string.IsNullOrWhiteSpace(LastRefreshText.Text))
+            {
+                LastRefreshText.Text = $"UPDATED {DateTimeOffset.Now:t}";
+            }
+
             notifyIcon.Text = BuildTrayText();
         }
         catch (Exception ex)
         {
-            MessageBox.Show(this, ex.Message, "Refresh failed", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(this, ex.Message, "REFRESH FAILED", MessageBoxButton.OK, MessageBoxImage.Error);
         }
         finally
         {
-            RefreshButton.IsEnabled = true;
             refreshLock.Release();
         }
     }
@@ -107,10 +117,10 @@ public partial class MainWindow : Window, IDisposable
     {
         if (snapshots.Count == 0)
         {
-            return "WinCodexBar";
+            return "WINCODEXBAR";
         }
 
-        var text = "WinCodexBar - " + snapshots.First().Summary;
+        var text = "WINCODEXBAR - " + snapshots.First().Summary.ToUpperInvariant();
         return text.Length > 63 ? string.Concat(text.AsSpan(0, 60), "...") : text;
     }
 

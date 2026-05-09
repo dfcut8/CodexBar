@@ -16,6 +16,7 @@ public partial class SettingsWindow : Window
             RefreshFrequency = settings.RefreshFrequency,
             StayOnTop = settings.StayOnTop,
             Theme = settings.Theme,
+            CodexUsageSource = settings.CodexUsageSource,
             Providers = settings.Providers.Select(provider => new ProviderSettings(provider.Id, provider.Enabled)).ToList()
         };
 
@@ -27,6 +28,10 @@ public partial class SettingsWindow : Window
             .Select(value => new ThemeOption(value.ToDisplayName(), value))
             .ToArray();
         ThemeComboBox.SelectedValue = Settings.Theme;
+        CodexSourceComboBox.ItemsSource = Enum.GetValues<CodexUsageSource>()
+            .Select(value => new CodexSourceOption(value.ToDisplayName(), value))
+            .ToArray();
+        CodexSourceComboBox.SelectedValue = Settings.CodexUsageSource;
         StayOnTopCheckBox.IsChecked = Settings.StayOnTop;
 
         providerViewModels = providers.Select(provider => new ProviderSettingsViewModel
@@ -45,6 +50,7 @@ public partial class SettingsWindow : Window
     {
         Settings.RefreshFrequency = (RefreshFrequency)(RefreshFrequencyComboBox.SelectedValue ?? RefreshFrequency.FiveMinutes);
         Settings.Theme = (AppTheme)(ThemeComboBox.SelectedValue ?? AppTheme.Light);
+        Settings.CodexUsageSource = (CodexUsageSource)(CodexSourceComboBox.SelectedValue ?? CodexUsageSource.Auto);
         Settings.StayOnTop = StayOnTopCheckBox.IsChecked == true;
 
         foreach (var provider in providerViewModels)
@@ -58,6 +64,8 @@ public partial class SettingsWindow : Window
     private sealed record RefreshFrequencyOption(string Name, RefreshFrequency Value);
 
     private sealed record ThemeOption(string Name, AppTheme Value);
+
+    private sealed record CodexSourceOption(string Name, CodexUsageSource Value);
 
     private sealed class ProviderSettingsViewModel
     {

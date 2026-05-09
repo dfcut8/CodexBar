@@ -10,6 +10,8 @@ public sealed class AppSettings
 
     public AppTheme Theme { get; set; } = AppTheme.Light;
 
+    public CodexUsageSource CodexUsageSource { get; set; } = CodexUsageSource.Auto;
+
     public List<ProviderSettings> Providers { get; set; } =
     [
         new ProviderSettings("codex", true)

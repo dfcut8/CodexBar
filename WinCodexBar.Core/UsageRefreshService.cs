@@ -17,7 +17,7 @@ public sealed class UsageRefreshService
             .Where(provider => settings.IsProviderEnabled(provider.Id))
             .ToArray();
 
-        var tasks = enabledProviders.Select(provider => provider.RefreshAsync(cancellationToken));
+        var tasks = enabledProviders.Select(provider => provider.RefreshAsync(settings, cancellationToken));
         return await Task.WhenAll(tasks).ConfigureAwait(false);
     }
 }
