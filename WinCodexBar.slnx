@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="WinCodexBar.App/WinCodexBar.App.csproj" />
+  <Project Path="WinCodexBar.Core/WinCodexBar.Core.csproj" />
+  <Project Path="WinCodexBar.Tests/WinCodexBar.Tests.csproj" />
+</Solution>
