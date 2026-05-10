@@ -5,39 +5,58 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
         Title="WinCodexBar"
-        Height="340"
+        Height="360"
         Width="440"
-        MinHeight="320"
+        MinHeight="340"
         MinWidth="400"
-        FontFamily="./Assets/Fonts/#Kenney Future Narrow"
+        FontFamily="Segoe UI Variable Text, Segoe UI"
         Background="Transparent"
         AllowsTransparency="True"
         ResizeMode="NoResize"
         WindowStyle="None"
         Closing="Window_Closing">
     <Window.Resources>
-        <SolidColorBrush x:Key="WindowBackgroundBrush" Color="Transparent"/>
-        <SolidColorBrush x:Key="PanelBackgroundBrush" Color="#FFFFFF"/>
-        <SolidColorBrush x:Key="TextPrimary" Color="#1F1F1F"/>
-        <SolidColorBrush x:Key="TextSecondary" Color="#666666"/>
-        <SolidColorBrush x:Key="PanelBorder" Color="#DADADA"/>
-        <SolidColorBrush x:Key="TrackBrush" Color="#E7E7E7"/>
-        <SolidColorBrush x:Key="AccentBrush" Color="#0067C0"/>
-        <SolidColorBrush x:Key="ButtonBackgroundBrush" Color="#FFFFFF"/>
-        <SolidColorBrush x:Key="ButtonBorderBrush" Color="#D8D8D8"/>
+        <SolidColorBrush x:Key="WindowBackgroundBrush"
+                         Color="Transparent"/>
+        <SolidColorBrush x:Key="PanelBackgroundBrush"
+                         Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="TextPrimary"
+                         Color="#1F1F1F"/>
+        <SolidColorBrush x:Key="TextSecondary"
+                         Color="#666666"/>
+        <SolidColorBrush x:Key="PanelBorder"
+                         Color="#DADADA"/>
+        <SolidColorBrush x:Key="TrackBrush"
+                         Color="#E7E7E7"/>
+        <SolidColorBrush x:Key="AccentBrush"
+                         Color="#0067C0"/>
+        <SolidColorBrush x:Key="ButtonBackgroundBrush"
+                         Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="ButtonBorderBrush"
+                         Color="#D8D8D8"/>
 
-        <Style x:Key="QuotaProgressBar" TargetType="ProgressBar">
-            <Setter Property="Height" Value="24"/>
-            <Setter Property="Minimum" Value="0"/>
-            <Setter Property="Maximum" Value="100"/>
-            <Setter Property="Background" Value="{DynamicResource TrackBrush}"/>
-            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
+        <Style x:Key="QuotaProgressBar"
+               TargetType="ProgressBar">
+            <Setter Property="Height"
+                    Value="24"/>
+            <Setter Property="Minimum"
+                    Value="0"/>
+            <Setter Property="Maximum"
+                    Value="100"/>
+            <Setter Property="Background"
+                    Value="{DynamicResource TrackBrush}"/>
+            <Setter Property="Foreground"
+                    Value="{DynamicResource AccentBrush}"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="ProgressBar">
-                        <Grid x:Name="TemplateRoot" ClipToBounds="True">
-                            <Border Background="{TemplateBinding Background}" CornerRadius="6"/>
-                            <Border x:Name="PART_Track" Background="Transparent" CornerRadius="4"/>
+                        <Grid x:Name="TemplateRoot"
+                              ClipToBounds="True">
+                            <Border Background="{TemplateBinding Background}"
+                                    CornerRadius="6"/>
+                            <Border x:Name="PART_Track"
+                                    Background="Transparent"
+                                    CornerRadius="4"/>
                             <Border x:Name="PART_Indicator"
                                     HorizontalAlignment="Left"
                                     Background="{TemplateBinding Foreground}"
@@ -48,14 +67,22 @@
             </Setter>
         </Style>
 
-        <Style x:Key="IconButton" TargetType="Button">
-            <Setter Property="Width" Value="32"/>
-            <Setter Property="Height" Value="32"/>
-            <Setter Property="Padding" Value="0"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="BorderBrush" Value="{DynamicResource ButtonBorderBrush}"/>
-            <Setter Property="Background" Value="{DynamicResource ButtonBackgroundBrush}"/>
-            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+        <Style x:Key="IconButton"
+               TargetType="Button">
+            <Setter Property="Width"
+                    Value="32"/>
+            <Setter Property="Height"
+                    Value="32"/>
+            <Setter Property="Padding"
+                    Value="0"/>
+            <Setter Property="BorderThickness"
+                    Value="1"/>
+            <Setter Property="BorderBrush"
+                    Value="{DynamicResource ButtonBorderBrush}"/>
+            <Setter Property="Background"
+                    Value="{DynamicResource ButtonBackgroundBrush}"/>
+            <Setter Property="Foreground"
+                    Value="{DynamicResource TextPrimary}"/>
         </Style>
     </Window.Resources>
 
@@ -81,8 +108,14 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <StackPanel MouseLeftButtonDown="DragHandle_MouseLeftButtonDown">
-                    <TextBlock Text="CODEX" FontSize="36" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
-                    <TextBlock x:Name="LastRefreshText" FontSize="19" Foreground="{DynamicResource TextSecondary}" Margin="0,4,0,0"/>
+                    <TextBlock Text="CODEX"
+                               FontSize="36"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextPrimary}"/>
+                    <TextBlock x:Name="LastRefreshText"
+                               FontSize="19"
+                               Foreground="{DynamicResource TextSecondary}"
+                               Margin="0,4,0,0"/>
                 </StackPanel>
                 <CheckBox x:Name="StayOnTopCheckBox"
                           Grid.Column="1"
@@ -119,7 +152,8 @@
                         Click="CloseButton_Click"/>
             </Grid>
 
-            <StackPanel Grid.Row="1" Margin="0,18,0,0">
+            <StackPanel Grid.Row="1"
+                        Margin="0,18,0,0">
                 <ItemsControl x:Name="LimitItems">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
@@ -129,15 +163,23 @@
                                         <ColumnDefinition Width="Auto"/>
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
-                                    <TextBlock Text="{Binding Name}" FontSize="24" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+                                    <TextBlock Text="{Binding Name}"
+                                               FontSize="24"
+                                               FontWeight="SemiBold"
+                                               Foreground="{DynamicResource TextPrimary}"/>
                                     <TextBlock Grid.Column="1"
                                                Text="{Binding LeftSummary}"
                                                FontSize="22"
                                                HorizontalAlignment="Right"
                                                Foreground="{DynamicResource TextSecondary}"/>
                                 </Grid>
-                                <ProgressBar Style="{StaticResource QuotaProgressBar}" Value="{Binding UsedPercent}" Foreground="{Binding BarBrush}"/>
-                                <TextBlock Text="{Binding ResetSummary}" FontSize="19" Foreground="{DynamicResource TextSecondary}" Margin="0,8,0,0"/>
+                                <ProgressBar Style="{StaticResource QuotaProgressBar}"
+                                             Value="{Binding UsedPercent}"
+                                             Foreground="{Binding BarBrush}"/>
+                                <TextBlock Text="{Binding ResetSummary}"
+                                           FontSize="19"
+                                           Foreground="{DynamicResource TextSecondary}"
+                                           Margin="0,8,0,0"/>
                             </StackPanel>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>

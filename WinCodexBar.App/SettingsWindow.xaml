@@ -6,7 +6,7 @@
         Width="720"
         MinHeight="560"
         MinWidth="640"
-        FontFamily="./Assets/Fonts/#Kenney Future Narrow"
+        FontFamily="Segoe UI Variable Text, Segoe UI"
         WindowStartupLocation="CenterOwner">
     <Window.Resources>
         <Style TargetType="TextBlock">
